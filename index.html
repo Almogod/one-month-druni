@@ -3,131 +3,173 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>For My Sweetiepie 💗</title>
-  <meta name="theme-color" content="#ffdfe6" />
+  <title>DRUNIFLIX 💗</title>
+  <meta name="theme-color" content="#141414" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Caveat:wght@600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <!-- floating hearts in the background -->
-  <div class="bg-hearts" aria-hidden="true"></div>
 
-  <!-- music toggle (only shows if music/our-song.mp3 exists) -->
-  <button class="music-btn" id="musicBtn" aria-label="Play our song" hidden>♫</button>
   <audio id="song" src="music/our-song.mp3" loop preload="auto"></audio>
 
-  <main id="app">
+  <!-- 0. TAP TO START (needed so music + sound can play) -->
+  <section class="screen start active" id="start">
+    <div class="start-inner">
+      <div class="logo big">DRUNIFLIX</div>
+      <p>a special premiere for one viewer only</p>
+      <button class="btn-red" id="startBtn">▶&nbsp; Tap to start</button>
+    </div>
+  </section>
 
-    <!-- 1. LOCK SCREEN -->
-    <section class="scene lock active" id="scene-lock">
-      <div class="lock-card">
-        <div class="lock-icon" id="lockIcon">
-          <svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2.5"/><path class="shackle" d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg>
+  <!-- 1. LOGO INTRO -->
+  <section class="screen intro" id="intro">
+    <div class="intro-logo" id="introLogo">DRUNIFLIX</div>
+  </section>
+
+  <!-- 2. WHO'S WATCHING -->
+  <section class="screen profiles" id="profiles">
+    <div class="logo top">DRUNIFLIX</div>
+    <h1>Who's watching?</h1>
+    <div class="profile-list" id="profileList"></div>
+    <p class="profile-note">(they're all you, sweetiepie 🙈)</p>
+  </section>
+
+  <!-- 3. PIN LOCK -->
+  <section class="screen pin" id="pin">
+    <button class="pin-close" id="pinClose" aria-label="Back">✕</button>
+    <p class="pin-small">Profile Lock is currently on.</p>
+    <h2>Enter your PIN to access this profile.</h2>
+    <div class="pin-avatar-row"><div class="avatar" id="pinAvatar"></div><span id="pinName"></span></div>
+    <div class="pin-boxes" id="pinBoxes">
+      <input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="PIN digit 1" />
+      <input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="PIN digit 2" />
+      <input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="PIN digit 3" />
+      <input inputmode="numeric" maxlength="1" autocomplete="off" aria-label="PIN digit 4" />
+    </div>
+    <p class="pin-msg" id="pinMsg">Hint: only my babypie knows it 🤫</p>
+    <div class="numpad" id="numpad">
+      <button>1</button><button>2</button><button>3</button>
+      <button>4</button><button>5</button><button>6</button>
+      <button>7</button><button>8</button><button>9</button>
+      <button class="np-ghost" data-act="hint">♡</button><button>0</button><button class="np-ghost" data-act="del">⌫</button>
+    </div>
+  </section>
+
+  <!-- 4. BROWSE (home) -->
+  <section class="screen browse" id="browse">
+    <header class="nav" id="nav">
+      <div class="logo">DRUNIFLIX</div>
+      <nav class="nav-links">
+        <a href="#row-story">Home</a>
+        <a href="#row-story">Our Story</a>
+        <a href="#row-top10">Top 10</a>
+        <a href="#row-letters">Love Letters</a>
+      </nav>
+      <div class="nav-right">
+        <button class="icon-btn" id="musicBtn" aria-label="Music" hidden>♫</button>
+        <div class="avatar small" id="navAvatar"></div>
+      </div>
+    </header>
+
+    <div class="hero" id="hero">
+      <div class="hero-bg" id="heroBg"></div>
+      <div class="hero-shade"></div>
+      <div class="hero-content">
+        <div class="series-tag"><span class="n-mark">D</span> S E R I E S</div>
+        <h1 class="hero-title">One Month<br/>of Us</h1>
+        <div class="hero-meta">
+          <span class="match">100% Match</span><span>2026</span><span class="rating">U/A 💗</span><span>1 Season</span><span class="hd">HD</span>
         </div>
-        <p class="eyebrow">this place is only for one person</p>
-        <h1 class="lock-title">Enter our secret code</h1>
-        <p class="lock-hint" id="lockHint">psst… only my babypie knows it 🤫</p>
-
-        <div class="dots" id="dots">
-          <span></span><span></span><span></span><span></span>
-        </div>
-
-        <div class="keypad" id="keypad">
-          <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
-          <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
-          <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
-          <button class="ghost" data-k="heart" aria-label="hint">♡</button>
-          <button data-k="0">0</button>
-          <button class="ghost" data-k="del" aria-label="delete">⌫</button>
+        <p class="hero-desc">A boy. A girl named Drunika. Thirty-one days of calls, chaos, cuddles and way too many nicknames — sweetiepie, cutiepie, babypie, honeypie, babydoo. Season 1 is streaming now. Many more seasons renewed. 💌</p>
+        <div class="hero-btns">
+          <button class="btn-play" id="playMovie">▶&nbsp; Play</button>
+          <button class="btn-info" id="moreInfo">ⓘ&nbsp; More Info</button>
         </div>
       </div>
-    </section>
+      <div class="hero-badge">U/A 💗</div>
+    </div>
 
-    <!-- 2. WELCOME -->
-    <section class="scene welcome" id="scene-welcome">
-      <p class="eyebrow">unlocked with love</p>
-      <h1 class="big">Happy <em>1&nbsp;Month</em>,<br/>my <span class="nick" id="nick">sweetiepie</span><span class="caret">|</span></h1>
-      <p class="sub">One whole month of you, Drunika. I made this little place just for you.</p>
-      <div class="hug-gif" aria-hidden="true">
-        <div class="bear left">ʕ•ᴥ•ʔ</div><div class="mini-heart">💗</div><div class="bear right">ʕ•ᴥ•ʔ</div>
+    <div class="rows">
+      <section class="row" id="row-story">
+        <h3>Continue Watching for <span class="who">Sweetiepie</span></h3>
+        <div class="row-track" id="trackStory"></div>
+      </section>
+
+      <section class="row" id="row-top10">
+        <h3>Top 10 Reasons I Love You Today</h3>
+        <div class="row-track top10" id="trackTop10"></div>
+      </section>
+
+      <section class="row" id="row-memories">
+        <h3>Our Memories</h3>
+        <div class="row-track" id="trackMemories"></div>
+      </section>
+
+      <section class="row" id="row-letters">
+        <h3>Love Letters · Only on Druniflix</h3>
+        <div class="row-track" id="trackLetters"></div>
+      </section>
+
+      <footer class="foot">
+        <p>Made with way too much love for <b>Drunika</b> · Happy 1 Month 💗</p>
+        <p class="tiny">Day <span id="dayCount">31</span> of forever</p>
+      </footer>
+    </div>
+  </section>
+
+  <!-- DETAIL MODAL -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+      <div class="modal-media" id="modalMedia"></div>
+      <div class="modal-body">
+        <div class="hero-meta" id="modalMeta"></div>
+        <h2 id="modalTitle"></h2>
+        <div id="modalText"></div>
+        <button class="btn-play" id="modalPlay" hidden>▶&nbsp; Play</button>
       </div>
-      <button class="btn" data-next>open your surprise →</button>
-    </section>
+    </div>
+  </div>
 
-    <!-- 3. LETTER -->
-    <section class="scene letter-scene" id="scene-letter">
-      <p class="eyebrow">you've got mail, cutiepie</p>
-      <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
-        <div class="env-back"></div>
-        <div class="paper-peek"></div>
-        <div class="env-front"></div>
-        <div class="env-flap"></div>
-        <div class="seal">💌</div>
+  <!-- PLAYER -->
+  <section class="player" id="player" hidden>
+    <div class="player-stage" id="stage"></div>
+    <div class="subtitle" id="subtitle"></div>
+    <button class="skip-intro" id="skipIntro">Skip Intro</button>
+    <div class="player-top">
+      <button class="icon-btn" id="playerBack" aria-label="Back">←</button>
+      <span class="player-title" id="playerTitle">One Month of Us</span>
+    </div>
+    <div class="player-bottom">
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+  </section>
+
+  <!-- ARE YOU STILL WATCHING -->
+  <section class="still" id="still" hidden>
+    <div class="still-inner">
+      <p class="still-eyebrow">Are you still watching…</p>
+      <h2>…and will you keep watching with me <em>forever</em>, babydoo?</h2>
+      <div class="still-btns" id="stillBtns">
+        <button class="btn-red" id="yesBtn">Continue Watching 💗</button>
+        <button class="btn-grey" id="noBtn">Back</button>
       </div>
-      <p class="tap-hint" id="envHint">tap the envelope</p>
-      <div class="letter" id="letter">
-          <p class="hand">My dearest Druni,</p>
-          <p>It's been one month, and somehow it already feels like you've always been here. Every good morning text, every silly call, every time you laugh at my jokes (even the bad ones) — I keep them all.</p>
-          <p>Thank you for choosing me, for being patient with me, and for making ordinary days feel like little adventures.</p>
-          <p>This is only month one. I can't wait for all the months after it.</p>
-          <p class="hand sign">Forever yours 💗</p>
-        </div>
-      <button class="btn" data-next>keep going →</button>
-    </section>
+    </div>
+  </section>
 
-    <!-- 4. COUNTER -->
-    <section class="scene counter-scene" id="scene-counter">
-      <p class="eyebrow">and the clock is still running</p>
-      <h2 class="title">We've been <em>us</em> for</h2>
-      <div class="counter">
-        <div><b id="cDays">0</b><span>days</span></div>
-        <div><b id="cHours">0</b><span>hours</span></div>
-        <div><b id="cMins">0</b><span>minutes</span></div>
-        <div><b id="cSecs">0</b><span>seconds</span></div>
-      </div>
-      <p class="sub">…and I've loved every single second of it, honeypie.</p>
-      <button class="btn" data-next>next →</button>
-    </section>
+  <!-- FINALE -->
+  <section class="finale" id="finale" hidden>
+    <div class="finale-inner">
+      <div class="logo big">DRUNIFLIX</div>
+      <p class="renewed">RENEWED FOR <b>FOREVER</b></p>
+      <h1>Happy 1 Month,<br/><span class="hand">my sweetiepie</span> 💗</h1>
+      <p>Season 2 coming next month. Same lead actress. Forever.</p>
+      <button class="btn-grey" id="backHome">Back to Browse</button>
+    </div>
+  </section>
 
-    <!-- 5. REASONS -->
-    <section class="scene reasons-scene" id="scene-reasons">
-      <p class="eyebrow">tap each card</p>
-      <h2 class="title">Things I love about <em>you</em></h2>
-      <div class="cards" id="cards"></div>
-      <button class="btn" data-next>next →</button>
-    </section>
-
-    <!-- 6. MEMORIES -->
-    <section class="scene memories-scene" id="scene-memories">
-      <p class="eyebrow">our first month, in pictures</p>
-      <h2 class="title">Little <em>memories</em></h2>
-      <div class="polaroids" id="polaroids"></div>
-      <button class="btn" data-next>one last thing →</button>
-    </section>
-
-    <!-- 7. QUESTION -->
-    <section class="scene question-scene" id="scene-question">
-      <p class="eyebrow">okay babydoo, be honest</p>
-      <h2 class="title">Will you be mine for <em>all</em> the months to come?</h2>
-      <div class="q-buttons" id="qButtons">
-        <button class="btn yes" id="yesBtn">Yes 💗</button>
-        <button class="btn no" id="noBtn">No</button>
-      </div>
-    </section>
-
-    <!-- 8. FINALE -->
-    <section class="scene finale" id="scene-finale">
-      <div class="finale-heart">💗</div>
-      <h1 class="big">I knew it, <span class="nick">sweetiepie</span>.</h1>
-      <p class="sub">Happy 1 month anniversary, Drunika.<br/>Here's to forever. I love you.</p>
-      <button class="btn ghost-btn" id="replay">watch again ↺</button>
-    </section>
-
-  </main>
-
-  <div class="progress" id="progress"></div>
   <script src="script.js"></script>
 </body>
 </html>

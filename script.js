@@ -1,269 +1,471 @@
 /* =========================================================
-   ✏️  EASY-TO-EDIT SETTINGS
+   ✏️  EASY-TO-EDIT SETTINGS  (everything personal is here)
    ========================================================= */
 
-// The 4-digit secret code
-const PASSCODE = "0236";
+// The 4-digit profile PIN
+const PIN = "0236";
 
-// The day you two started (YYYY-MM-DDTHH:MM). Change this to your real date!
-const START_DATE = "2026-11-18T00:00";
+// The day you two started (YYYY-MM-DD). Used for the "Day X" counter.
+const START_DATE = "2026-11-18";
 
-// Her nicknames — they type themselves out on the welcome screen
-const NICKNAMES = ["sweetiepie", "cutiepie", "babypie", "honeypie", "babydoo"];
+// Big background image on the home screen (optional — a red glow shows if missing)
+const HERO_IMAGE = "photos/hero.jpg";
 
-// Flip cards: things you love about her
-const REASONS = [
-  "Your smile fixes my whole day",
-  "The way you say my name",
-  "How you laugh at my silly jokes",
-  "You make me want to be better",
-  "Your voice before you sleep",
-  "Literally everything, cutiepie",
+// "Who's watching?" — every profile is her 💗
+// photo is optional: put e.g. photos/profile1.jpg and it replaces the emoji face
+const PROFILES = [
+  { name: "Sweetiepie", face: "🥧", color: "#e50914", photo: "photos/profile1.jpg" },
+  { name: "Cutiepie",   face: "🧁", color: "#2f80ed", photo: "photos/profile2.jpg" },
+  { name: "Babypie",    face: "🍼", color: "#f2c94c", photo: "photos/profile3.jpg" },
+  { name: "Honeypie",   face: "🍯", color: "#27ae60", photo: "photos/profile4.jpg" },
+  { name: "Babydoo",    face: "🧸", color: "#bb6bd9", photo: "photos/profile5.jpg" },
 ];
 
-// Photos: drop the files in the /photos folder and list them here.
-// If a file is missing, a cute placeholder shows instead.
-const PHOTOS = [
-  { src: "photos/1.jpg", caption: "our first pic 💗" },
-  { src: "photos/2.jpg", caption: "my favourite smile" },
-  { src: "photos/3.jpg", caption: "that day ✨" },
-  { src: "photos/4.jpg", caption: "us being us" },
-  { src: "photos/5.jpg", caption: "sweetiepie 🥧" },
-  { src: "photos/6.jpg", caption: "forever ♾️" },
+// "Continue Watching" — Season 1 episodes of your story
+const EPISODES = [
+  { title: "The First Hello",   img: "photos/1.jpg", mins: "24m", watched: 100,
+    desc: "Two strangers say hi. Neither of them knows this is the pilot of their favourite show." },
+  { title: "Late Night Calls",   img: "photos/2.jpg", mins: "3h 12m", watched: 100,
+    desc: "'Okay, last 5 minutes' — said 14 times. Nobody hung up. Critics call it 'adorable'." },
+  { title: "Butterflies",        img: "photos/3.jpg", mins: "31m", watched: 100,
+    desc: "He realises he's smiling at his phone in public. Again." },
+  { title: "Our First Date",     img: "photos/4.jpg", mins: "47m", watched: 100,
+    desc: "Nervous hands, too much talking, and the best evening of the season." },
+  { title: "Officially Us",      img: "photos/5.jpg", mins: "52m", watched: 100,
+    desc: "The episode where 'you and me' quietly becomes 'us'." },
+  { title: "One Month Later",    img: "photos/6.jpg", mins: "∞", watched: 35,
+    desc: "Season finale… or just the beginning? Currently watching. Never stopping." },
 ];
 
-// Messages the "No" button shows while it runs away
-const NO_LINES = ["No", "are you sure?", "really??", "think again 🥺", "wrong button!", "nope, try Yes", "babydoo pls 🥹"];
+// Top 10 reasons (shown with the giant numbers)
+const TOP10 = [
+  { emo: "😊", text: "Your smile fixes my whole day" },
+  { emo: "🗣️", text: "The way you say my name" },
+  { emo: "😂", text: "You laugh at my worst jokes" },
+  { emo: "🌙", text: "Your sleepy goodnight voice" },
+  { emo: "🫶", text: "How you care about everyone" },
+  { emo: "🥺", text: "That face you make when you want something" },
+  { emo: "✨", text: "You make ordinary days feel special" },
+  { emo: "🤍", text: "You're patient with me" },
+  { emo: "🌸", text: "Literally your everything" },
+  { emo: "💗", text: "You chose me" },
+];
+
+// "Our Memories" row — add as many photos as you like
+const MEMORIES = [
+  { img: "photos/7.jpg",  caption: "my favourite smile" },
+  { img: "photos/8.jpg",  caption: "that day ✨" },
+  { img: "photos/9.jpg",  caption: "us being us" },
+  { img: "photos/10.jpg", caption: "cutest human alive" },
+  { img: "photos/11.jpg", caption: "forever ♾️" },
+];
+
+// "Love Letters" row
+const LETTERS = [
+  { title: "Happy 1 Month 💌", icon: "💌", body: `
+    <p class="hand">My dearest Druni,</p>
+    <p>It's been one month, and somehow it already feels like you've always been here. Every good morning text, every silly call, every time you laugh at my jokes (even the bad ones) — I keep them all.</p>
+    <p>Thank you for choosing me, for being patient with me, and for making ordinary days feel like little adventures.</p>
+    <p>This is only Season 1. I can't wait for every season after it.</p>
+    <p class="hand">Forever yours 💗</p>` },
+  { title: "Open when you miss me", icon: "🫂", body: `
+    <p>Close your eyes for a second. That warm feeling? That's me thinking about you — because I probably am, right now.</p>
+    <p>Call me. Even if it's 3am. Especially if it's 3am.</p>` },
+  { title: "Open when you're sad", icon: "🌧️", body: `
+    <p>Hey cutiepie. Whatever it is, it's not bigger than us.</p>
+    <p>You are loved, so so much. Now go drink some water and let me make you laugh. 🥹</p>` },
+  { title: "Open when you can't sleep", icon: "🌙", body: `
+    <p>Counting sheep is boring. Count the reasons I love you instead — you'll run out of night before I run out of reasons.</p>
+    <p>Goodnight, honeypie. 🌙</p>` },
+];
+
+// Subtitles for the main "movie" (hero ▶ Play). Photos cycle behind them.
+const MOVIE_LINES = [
+  "Previously on One Month of Us…",
+  "A boy met a girl named Drunika.",
+  "He started calling her sweetiepie. Then cutiepie. Then babypie. Then honeypie. Then babydoo.",
+  "She pretended it was too much. (She loved it.)",
+  "Thirty-one days of calls, laughs, and 'okay last five minutes'.",
+  "And somewhere in there… he fell for her. Completely.",
+  "Happy 1 month, my love. This is only Season 1. 💗",
+];
+
+// What the "Back" button says while it runs away
+const NO_LINES = ["Back", "are you sure?", "really??", "think again 🥺", "wrong button!", "nope 🙅", "babydoo pls 🥹"];
 
 /* ========================================================= */
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-const scenes = $$(".scene");
-let current = 0;
+/* ---------- helpers ---------- */
+// Put an <img> into `box` only if the file actually exists; otherwise keep the placeholder.
+function fillImage(box, src, onOk) {
+  if (!src) return;
+  const img = new Image();
+  img.alt = "";
+  img.onload = () => { box.appendChild(img); box.querySelector(".ph")?.remove(); onOk && onOk(img); };
+  img.src = src;
+}
+function imageExists(src) {
+  return new Promise((res) => { if (!src) return res(false); const i = new Image(); i.onload = () => res(true); i.onerror = () => res(false); i.src = src; });
+}
+const tints = ["#5b0d1a", "#1b2a4a", "#3d1f4f", "#4a2a0f", "#0f3d33", "#4a0f2e"];
+const tint = (i) => `linear-gradient(135deg, ${tints[i % tints.length]}, #0b0b0b)`;
 
-/* ---------- background floating hearts ---------- */
-(function floatingHearts() {
-  const box = $(".bg-hearts");
-  const glyphs = ["♥", "♡", "❤", "💗"];
-  for (let i = 0; i < 18; i++) {
-    const s = document.createElement("span");
-    s.textContent = glyphs[i % glyphs.length];
-    s.style.left = Math.random() * 100 + "vw";
-    s.style.fontSize = 12 + Math.random() * 26 + "px";
-    s.style.animationDuration = 10 + Math.random() * 14 + "s";
-    s.style.animationDelay = -Math.random() * 20 + "s";
-    box.appendChild(s);
-  }
-})();
-
-/* ---------- heart burst ---------- */
 function burst(x, y, n = 24) {
-  const glyphs = ["💗", "💖", "💕", "❤️", "💘", "✨"];
+  const glyphs = ["💗", "💖", "💕", "❤️", "💘", "✨", "🍿"];
   for (let i = 0; i < n; i++) {
     const h = document.createElement("div");
     h.className = "burst";
     h.textContent = glyphs[i % glyphs.length];
-    const angle = (Math.PI * 2 * i) / n + Math.random() * 0.4;
-    const dist = 90 + Math.random() * 160;
-    h.style.left = x + "px";
-    h.style.top = y + "px";
-    h.style.setProperty("--dx", Math.cos(angle) * dist + "px");
-    h.style.setProperty("--dy", Math.sin(angle) * dist - 60 + "px");
-    h.style.setProperty("--r", (Math.random() * 120 - 60) + "deg");
+    const a = (Math.PI * 2 * i) / n + Math.random() * 0.4;
+    const d = 90 + Math.random() * 170;
+    h.style.left = x + "px"; h.style.top = y + "px";
+    h.style.setProperty("--dx", Math.cos(a) * d + "px");
+    h.style.setProperty("--dy", Math.sin(a) * d - 60 + "px");
+    h.style.setProperty("--r", Math.random() * 120 - 60 + "deg");
     document.body.appendChild(h);
-    setTimeout(() => h.remove(), 1400);
+    setTimeout(() => h.remove(), 1500);
   }
 }
-function burstFrom(el, n) {
-  const r = el.getBoundingClientRect();
-  burst(r.left + r.width / 2, r.top + r.height / 2, n);
+const burstFrom = (el, n) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); };
+
+function show(id) {
+  $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));
 }
 
-/* ---------- scene navigation ---------- */
-const progress = $("#progress");
-scenes.forEach(() => progress.appendChild(document.createElement("span")));
-
-function go(i) {
-  scenes[current].classList.remove("active");
-  current = i;
-  scenes[current].classList.add("active");
-  $$("span", progress).forEach((d, k) => d.classList.toggle("on", k === current));
-  progress.classList.toggle("hidden", current === 0);
-  onEnter(scenes[current].id);
-}
-$$("[data-next]").forEach((b) => b.addEventListener("click", () => go(current + 1)));
-progress.classList.add("hidden");
-
-function onEnter(id) {
-  if (id === "scene-welcome") startNicknames();
-  if (id === "scene-counter") startCounter();
-  if (id === "scene-finale") {
-    setTimeout(() => burst(innerWidth / 2, innerHeight / 2.4, 40), 300);
-  }
+/* ---------- sound: a little "ta-dum" made with WebAudio ---------- */
+let actx;
+function tudum() {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const hit = (t, f, len, vol) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.setValueAtTime(f, actx.currentTime + t);
+      o.frequency.exponentialRampToValueAtTime(f * 0.55, actx.currentTime + t + len);
+      g.gain.setValueAtTime(0.0001, actx.currentTime + t);
+      g.gain.exponentialRampToValueAtTime(vol, actx.currentTime + t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, actx.currentTime + t + len);
+      o.connect(g).connect(actx.destination);
+      o.start(actx.currentTime + t); o.stop(actx.currentTime + t + len + 0.05);
+    };
+    hit(0, 110, 0.35, 0.7);
+    hit(0.32, 82, 1.6, 0.9);
+    hit(0.32, 164, 1.2, 0.25);
+  } catch (e) { /* no sound, no problem */ }
 }
 
-/* ---------- lock screen ---------- */
-let code = "";
-const dots = $$("#dots span");
-const hint = $("#lockHint");
-const hints = [
-  "psst… only my babypie knows it 🤫",
-  "hint: it's a number that means us 💭",
-  "nope 🙈 try again, cutiepie",
-];
-let wrongTries = 0;
-
-function renderDots() {
-  dots.forEach((d, i) => d.classList.toggle("on", i < code.length));
-}
-
-function press(k) {
-  if (k === "del") { code = code.slice(0, -1); renderDots(); return; }
-  if (k === "heart") { hint.textContent = "hint: it's a number that means us 💭"; hint.classList.remove("err"); return; }
-  if (code.length >= 4) return;
-  code += k;
-  renderDots();
-  if (code.length === 4) setTimeout(check, 180);
-}
-
-function check() {
-  if (code === PASSCODE) {
-    $("#dots").classList.add("ok");
-    $("#lockIcon").classList.add("open");
-    hint.textContent = "welcome home, sweetiepie 💗";
-    hint.classList.remove("err");
-    burstFrom($("#lockIcon"), 30);
-    tryPlayMusic();
-    setTimeout(() => go(1), 1100);
-  } else {
-    wrongTries++;
-    const d = $("#dots");
-    d.classList.remove("shake"); void d.offsetWidth; d.classList.add("shake");
-    hint.textContent = wrongTries > 2 ? "it starts with a 0, babypie 😘" : hints[2];
-    hint.classList.add("err");
-    if (navigator.vibrate) navigator.vibrate(120);
-    setTimeout(() => { code = ""; renderDots(); }, 450);
-  }
-}
-
-$("#keypad").addEventListener("click", (e) => {
-  const b = e.target.closest("button");
-  if (b) press(b.dataset.k);
-});
-document.addEventListener("keydown", (e) => {
-  if (current !== 0) return;
-  let btn = null;
-  if (/^[0-9]$/.test(e.key)) btn = $(`#keypad [data-k="${e.key}"]`);
-  if (e.key === "Backspace") btn = $('#keypad [data-k="del"]');
-  if (!btn) return;
-  btn.classList.add("press");
-  setTimeout(() => btn.classList.remove("press"), 120);
-  press(btn.dataset.k);
+/* ---------- music ---------- */
+const song = $("#song");
+const musicBtn = $("#musicBtn");
+song.addEventListener("canplaythrough", () => { musicBtn.hidden = false; }, { once: true });
+function playMusic() { song.volume = 0.6; song.play().then(() => musicBtn.classList.add("playing")).catch(() => {}); }
+musicBtn.addEventListener("click", () => {
+  if (song.paused) playMusic(); else { song.pause(); musicBtn.classList.remove("playing"); }
 });
 
-/* ---------- typing nicknames ---------- */
-let nickTimer = null;
-function startNicknames() {
-  if (nickTimer) return;
-  const el = $("#nick");
-  let w = 0, c = NICKNAMES[0].length, deleting = false;
-  const tick = () => {
-    const word = NICKNAMES[w];
-    el.textContent = word.slice(0, c);
-    let delay = deleting ? 60 : 110;
-    if (!deleting && c === word.length) { deleting = true; delay = 1500; }
-    else if (deleting && c === 0) { deleting = false; w = (w + 1) % NICKNAMES.length; delay = 300; }
-    else c += deleting ? -1 : 1;
-    nickTimer = setTimeout(tick, delay);
-  };
-  nickTimer = setTimeout(tick, 1400);
-}
-
-/* ---------- envelope ---------- */
-const envelope = $("#envelope");
-function openEnvelope() {
-  if (envelope.classList.contains("open")) return;
-  envelope.classList.add("open");
-  burstFrom(envelope, 16);
-  setTimeout(() => $("#scene-letter").classList.add("opened"), 900);
-}
-envelope.addEventListener("click", openEnvelope);
-envelope.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") openEnvelope(); });
-
-/* ---------- counter ---------- */
-let counterTimer = null;
-function startCounter() {
-  if (counterTimer) return;
-  const start = new Date(START_DATE).getTime();
-  const upd = () => {
-    let s = Math.max(0, Math.floor((Date.now() - start) / 1000));
-    $("#cDays").textContent = Math.floor(s / 86400);
-    $("#cHours").textContent = Math.floor((s % 86400) / 3600);
-    $("#cMins").textContent = Math.floor((s % 3600) / 60);
-    $("#cSecs").textContent = s % 60;
-  };
-  upd();
-  counterTimer = setInterval(upd, 1000);
-}
-
-/* ---------- reasons cards ---------- */
-const fronts = ["💗", "🥧", "🌸", "💌", "🧸", "✨"];
-REASONS.forEach((r, i) => {
-  const card = document.createElement("button");
-  card.className = "card";
-  card.innerHTML = `<div class="card-inner">
-      <div class="card-face card-front"><div>${fronts[i % fronts.length]}<small>#${i + 1}</small></div></div>
-      <div class="card-face card-back">${r}</div>
-    </div>`;
-  card.addEventListener("click", () => {
-    card.classList.toggle("flipped");
-    if (card.classList.contains("flipped")) burstFrom(card, 8);
-  });
-  $("#cards").appendChild(card);
+/* ---------- 0 → 1: start + logo intro ---------- */
+$("#startBtn").addEventListener("click", () => {
+  show("intro");
+  const logo = $("#introLogo");
+  logo.classList.remove("go"); void logo.offsetWidth; logo.classList.add("go");
+  setTimeout(tudum, 350);
+  setTimeout(() => show("profiles"), 2900);
 });
 
-/* ---------- polaroids ---------- */
-PHOTOS.forEach((p) => {
-  const fig = document.createElement("figure");
-  fig.className = "polaroid";
-  fig.innerHTML = `<div class="ph">💗</div><p>${p.caption}</p>`;
+/* ---------- 2: profiles ---------- */
+function avatarHTML(p) {
+  return `<div class="avatar" style="background:${p.color}"><span class="face">${p.face}</span></div>`;
+}
+function applyAvatarPhoto(avatarEl, p) {
+  if (!p.photo) return;
   const img = new Image();
-  img.alt = p.caption;
-  img.onload = () => {
-    const ph = $(".ph", fig);
-    ph.textContent = "";
-    ph.appendChild(img);
-    fig.style.cursor = "zoom-in";
-    fig.addEventListener("click", () => openLightbox(p.src));
-  };
-  img.src = p.src;
-  $("#polaroids").appendChild(fig);
+  img.onload = () => { avatarEl.innerHTML = ""; avatarEl.appendChild(img); };
+  img.src = p.photo;
+}
+let chosen = PROFILES[0];
+PROFILES.forEach((p) => {
+  const b = document.createElement("button");
+  b.className = "profile";
+  b.innerHTML = `${avatarHTML(p)}<span class="pname">${p.name}<span class="lock-ico">🔒</span></span>`;
+  applyAvatarPhoto($(".avatar", b), p);
+  b.addEventListener("click", () => openPin(p));
+  $("#profileList").appendChild(b);
 });
 
-function openLightbox(src) {
-  const lb = document.createElement("div");
-  lb.className = "lightbox";
-  lb.innerHTML = `<img src="${src}" alt="">`;
-  lb.addEventListener("click", () => lb.remove());
-  document.body.appendChild(lb);
+/* ---------- 3: PIN lock ---------- */
+const boxes = $$("#pinBoxes input");
+const pinMsg = $("#pinMsg");
+let wrong = 0;
+
+function openPin(p) {
+  chosen = p;
+  const av = $("#pinAvatar");
+  av.style.background = p.color;
+  av.innerHTML = `<span class="face">${p.face}</span>`;
+  applyAvatarPhoto(av, p);
+  $("#pinName").textContent = p.name;
+  clearPin();
+  pinMsg.textContent = "Hint: only my babypie knows it 🤫";
+  pinMsg.classList.remove("err");
+  $("#pinBoxes").classList.remove("ok");
+  show("pin");
+  setTimeout(() => boxes[0].focus({ preventScroll: true }), 650);
+}
+function clearPin() { boxes.forEach((b) => (b.value = "")); }
+function pinValue() { return boxes.map((b) => b.value).join(""); }
+function firstEmpty() { return boxes.findIndex((b) => !b.value); }
+
+function typeDigit(d) {
+  const i = firstEmpty();
+  if (i === -1) return;
+  boxes[i].value = d;
+  if (i < 3) boxes[i + 1].focus({ preventScroll: true });
+  if (pinValue().length === 4) setTimeout(checkPin, 200);
+}
+function backspace() {
+  let i = firstEmpty(); i = i === -1 ? 3 : i - 1;
+  if (i >= 0) { boxes[i].value = ""; boxes[i].focus({ preventScroll: true }); }
 }
 
-/* ---------- the question ---------- */
-const noBtn = $("#noBtn");
-const yesBtn = $("#yesBtn");
+boxes.forEach((b) => {
+  b.addEventListener("input", () => {
+    const v = b.value.replace(/\D/g, "");
+    b.value = "";
+    for (const ch of v) typeDigit(ch);
+  });
+  b.addEventListener("keydown", (e) => {
+    if (e.key === "Backspace") { e.preventDefault(); backspace(); }
+  });
+  b.addEventListener("focus", () => { const i = firstEmpty(); if (i !== -1 && boxes[i] !== b) boxes[i].focus({ preventScroll: true }); });
+});
+$("#numpad").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.act === "del") return backspace();
+  if (b.dataset.act === "hint") { pinMsg.textContent = "Hint: a number that means us 💭"; pinMsg.classList.remove("err"); return; }
+  typeDigit(b.textContent.trim());
+});
+$("#pinClose").addEventListener("click", () => show("profiles"));
+
+function checkPin() {
+  if (pinValue() === PIN) {
+    $("#pinBoxes").classList.add("ok");
+    pinMsg.textContent = `Welcome home, ${chosen.name.toLowerCase()} 💗`;
+    pinMsg.classList.remove("err");
+    burstFrom($("#pinBoxes"), 30);
+    document.activeElement?.blur();
+    playMusic();
+    setTimeout(enterBrowse, 1200);
+  } else {
+    wrong++;
+    const pb = $("#pinBoxes");
+    pb.classList.remove("shake"); void pb.offsetWidth; pb.classList.add("shake");
+    pinMsg.textContent = wrong >= 3 ? "Incorrect PIN. It starts with a 0, babypie 😘" : "Incorrect PIN. Nice try, cutiepie 🙈";
+    pinMsg.classList.add("err");
+    if (navigator.vibrate) navigator.vibrate(150);
+    setTimeout(() => { clearPin(); boxes[0].focus({ preventScroll: true }); }, 500);
+  }
+}
+
+/* ---------- 4: browse ---------- */
+function enterBrowse() {
+  const nav = $("#navAvatar");
+  nav.style.background = chosen.color;
+  nav.innerHTML = `<span class="face">${chosen.face}</span>`;
+  applyAvatarPhoto(nav, chosen);
+  $(".who").textContent = chosen.name;
+  show("browse");
+}
+
+// nav goes solid on scroll
+$("#browse").addEventListener("scroll", (e) => $("#nav").classList.toggle("solid", e.target.scrollTop > 40));
+
+// hero image
+imageExists(HERO_IMAGE).then((ok) => {
+  if (ok) $("#heroBg").style.background = `url("${HERO_IMAGE}") center 25% / cover no-repeat`;
+});
+
+// day counter
+const day = Math.max(1, Math.floor((Date.now() - new Date(START_DATE + "T00:00").getTime()) / 86400000) + 1);
+$("#dayCount").textContent = day;
+
+// row: episodes
+EPISODES.forEach((ep, i) => {
+  const t = document.createElement("button");
+  t.className = "tile";
+  t.innerHTML = `
+    <div class="thumb" style="background:${tint(i)}">
+      <span class="ph">🎬</span><span class="n-mark">D</span>
+      <span class="label">EP ${i + 1}</span><span class="play-ico">▶</span>
+    </div>
+    <div class="progress"><div style="width:${ep.watched}%"></div></div>
+    <div class="tile-info"><b>E${i + 1} · ${ep.title}</b>${ep.mins}</div>`;
+  fillImage($(".thumb", t), ep.img);
+  t.addEventListener("click", () => openModal({
+    img: ep.img, i, icon: "🎬",
+    meta: `<span class="match">100% Match</span><span>S1:E${i + 1}</span><span>${ep.mins}</span>`,
+    title: `Episode ${i + 1}: ${ep.title}`,
+    text: `<p>${ep.desc}</p>`,
+    play: () => playEpisode(ep, i),
+  }));
+  $("#trackStory").appendChild(t);
+});
+
+// row: top 10
+TOP10.forEach((r, i) => {
+  const t = document.createElement("button");
+  t.className = "t10";
+  t.innerHTML = `<span class="num">${i + 1}</span>
+    <div class="poster" style="background:${tint(i + 2)}"><span class="n-mark">D</span><span class="emo">${r.emo}</span>${r.text}</div>`;
+  t.addEventListener("click", () => {
+    burstFrom(t, 10);
+    openModal({ i: i + 2, icon: r.emo, title: `#${i + 1} in Reasons I Love You Today`,
+      meta: `<span class="match">Top 10</span><span>Trending in my heart</span>`, text: `<p style="font-size:1.25rem">${r.text}.</p>` });
+  });
+  $("#trackTop10").appendChild(t);
+});
+
+// row: memories
+MEMORIES.forEach((m, i) => {
+  const t = document.createElement("button");
+  t.className = "tile";
+  t.innerHTML = `
+    <div class="thumb" style="background:${tint(i + 3)}"><span class="ph">📸</span><span class="n-mark">D</span></div>
+    <div class="tile-info"><b>${m.caption}</b>Memory #${i + 1}</div>`;
+  fillImage($(".thumb", t), m.img);
+  t.addEventListener("click", () => openModal({ img: m.img, i: i + 3, icon: "📸", title: m.caption,
+    meta: `<span class="match">A core memory</span>`, text: "" }));
+  $("#trackMemories").appendChild(t);
+});
+
+// row: letters
+LETTERS.forEach((l, i) => {
+  const t = document.createElement("button");
+  t.className = "tile letter-tile";
+  t.innerHTML = `
+    <div class="thumb"><span class="ph">${l.icon}</span><span class="n-mark">D</span><span class="label">${l.title}</span></div>
+    <div class="tile-info"><b>${l.title}</b>Only on Druniflix</div>`;
+  t.addEventListener("click", () => openModal({ i: i, icon: l.icon, title: l.title,
+    meta: `<span class="match">Love Letter</span><span>Read time: forever</span>`, text: l.body }));
+  $("#trackLetters").appendChild(t);
+});
+
+// hero buttons
+$("#moreInfo").addEventListener("click", () => openModal({
+  img: HERO_IMAGE, i: 0, icon: "💗", title: "One Month of Us",
+  meta: `<span class="match">100% Match</span><span>2026</span><span class="rating">U/A 💗</span><span>1 Season</span>`,
+  text: `<p>Starring <b>Drunika</b> as the love of his life, and <b>him</b> as the luckiest guy in the world.</p>
+         <p><b>Genres:</b> Romantic · Cute · Chaotic · Feel-good</p>
+         <p><b>This show is:</b> Heart-melting, Binge-worthy, Renewed forever</p>`,
+  play: playMovie,
+}));
+$("#playMovie").addEventListener("click", playMovie);
+
+/* ---------- modal ---------- */
+const modal = $("#modal");
+let modalPlay = null;
+function openModal({ img, i = 0, icon = "💗", meta = "", title, text, play }) {
+  const media = $("#modalMedia");
+  media.innerHTML = `<span class="ph">${icon}</span>`;
+  media.style.background = tint(i);
+  fillImage(media, img);
+  $("#modalMeta").innerHTML = meta;
+  $("#modalTitle").textContent = title;
+  $("#modalText").innerHTML = text;
+  modalPlay = play || null;
+  $("#modalPlay").hidden = !play;
+  modal.hidden = false;
+}
+function closeModal() { modal.hidden = true; }
+$("#modalClose").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+$("#modalPlay").addEventListener("click", () => { closeModal(); modalPlay && modalPlay(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeModal(); if (!player.hidden) stopPlayer(); } });
+
+/* ---------- player ---------- */
+const player = $("#player");
+const stage = $("#stage");
+const subtitle = $("#subtitle");
+let timers = [], onEnd = null;
+
+function slideEl({ img, card, i }) {
+  const s = document.createElement("div");
+  s.className = "slide";
+  s.style.background = tint(i || 0);
+  if (card) s.innerHTML = `<div class="slide-card"><div class="ep">${card.ep}</div><h2>${card.title}</h2></div>`;
+  else s.innerHTML = `<span class="ph">💗</span>`;
+  if (img) {
+    imageExists(img).then((ok) => {
+      if (!ok) return;
+      s.insertAdjacentHTML("afterbegin",
+        `<div class="slide-img blur" style="background-image:url('${img}')"></div><div class="slide-img fit" style="background-image:url('${img}')"></div>`);
+      s.querySelector(".ph")?.remove();
+    });
+  }
+  return s;
+}
+
+function runPlayer(title, slides, perSlide, end) {
+  stopPlayer(true);
+  $("#playerTitle").textContent = title;
+  stage.innerHTML = "";
+  const els = slides.map((sl) => { const e = slideEl(sl); stage.appendChild(e); return e; });
+  player.hidden = false;
+  onEnd = end;
+  $("#skipIntro").classList.toggle("gone", !slides[0].card);
+  const total = slides.length * perSlide;
+  const bar = $("#barFill");
+  bar.style.transition = "none"; bar.style.width = "0";
+  requestAnimationFrame(() => { bar.style.transition = `width ${total}ms linear`; bar.style.width = "100%"; });
+
+  const showSlide = (k) => {
+    els.forEach((e, j) => e.classList.toggle("on", j === k));
+    const sub = slides[k].sub;
+    subtitle.innerHTML = sub ? `<span>${sub}</span>` : "";
+    if (k > 0) $("#skipIntro").classList.add("gone");
+  };
+  slides.forEach((_, k) => timers.push(setTimeout(() => showSlide(k), k * perSlide)));
+  timers.push(setTimeout(() => { const cb = onEnd; stopPlayer(); cb && cb(); }, total + 400));
+
+  $("#skipIntro").onclick = () => {
+    // jump straight to slide 1
+    stopPlayer(true);
+    runPlayer(title, slides.slice(1), perSlide, end);
+  };
+}
+function stopPlayer(keepOpen) {
+  timers.forEach(clearTimeout); timers = [];
+  if (!keepOpen) { player.hidden = true; stage.innerHTML = ""; subtitle.innerHTML = ""; onEnd = null; }
+}
+$("#playerBack").addEventListener("click", () => stopPlayer());
+
+function playEpisode(ep, i) {
+  runPlayer(`S1:E${i + 1} “${ep.title}”`, [
+    { card: { ep: `SEASON 1 · EPISODE ${i + 1}`, title: ep.title }, i },
+    { img: ep.img, sub: ep.desc, i },
+  ], 4500, null);
+}
+
+function playMovie() {
+  const pics = [HERO_IMAGE, ...EPISODES.map((e) => e.img), ...MEMORIES.map((m) => m.img)];
+  const slides = [{ card: { ep: "DRUNIFLIX PRESENTS", title: "One Month of Us" }, i: 0 }];
+  MOVIE_LINES.forEach((line, k) => slides.push({ img: pics[(k + 1) % pics.length], sub: line, i: k + 1 }));
+  runPlayer("One Month of Us", slides, 4200, () => { $("#still").hidden = false; });
+}
+
+/* ---------- are you still watching? ---------- */
+const yesBtn = $("#yesBtn"), noBtn = $("#noBtn");
 let noCount = 0;
 function runAway(e) {
-  if (e) e.preventDefault();
+  e && e.preventDefault();
   noCount++;
   noBtn.textContent = NO_LINES[noCount % NO_LINES.length];
   noBtn.classList.add("runaway");
-  const pad = 20;
-  const w = noBtn.offsetWidth, h = noBtn.offsetHeight;
+  const pad = 16, w = noBtn.offsetWidth, h = noBtn.offsetHeight;
   noBtn.style.left = pad + Math.random() * (innerWidth - w - pad * 2) + "px";
   noBtn.style.top = pad + Math.random() * (innerHeight - h - pad * 2) + "px";
-  yesBtn.style.transform = `scale(${Math.min(1 + noCount * 0.12, 1.9)})`;
+  yesBtn.style.transform = `scale(${Math.min(1 + noCount * 0.1, 1.7)})`;
 }
 noBtn.addEventListener("mouseenter", runAway);
 noBtn.addEventListener("touchstart", runAway, { passive: false });
@@ -271,32 +473,17 @@ noBtn.addEventListener("click", runAway);
 
 yesBtn.addEventListener("click", () => {
   burstFrom(yesBtn, 40);
-  noBtn.style.display = "none";
-  setTimeout(() => go(current + 1), 700);
+  setTimeout(() => {
+    $("#still").hidden = true;
+    $("#finale").hidden = false;
+    burst(innerWidth / 2, innerHeight / 2.5, 50);
+    setTimeout(() => burst(innerWidth / 3, innerHeight / 3, 30), 600);
+    setTimeout(() => burst(innerWidth * 0.66, innerHeight / 3, 30), 1100);
+  }, 500);
 });
-
-/* ---------- finale ---------- */
-$("#replay").addEventListener("click", () => {
-  // reset the bits that should replay
-  envelope.classList.remove("open");
-  $("#scene-letter").classList.remove("opened");
-  $$(".card").forEach((c) => c.classList.remove("flipped"));
-  noBtn.style.display = ""; noBtn.classList.remove("runaway"); noBtn.textContent = "No";
+$("#finale").addEventListener("click", (e) => { if (!e.target.closest("button")) burst(e.clientX, e.clientY, 14); });
+$("#backHome").addEventListener("click", () => {
+  $("#finale").hidden = true;
+  noBtn.classList.remove("runaway"); noBtn.style.left = noBtn.style.top = ""; noBtn.textContent = "Back";
   yesBtn.style.transform = ""; noCount = 0;
-  go(1);
-});
-document.addEventListener("click", (e) => {
-  if (current === scenes.length - 1 && !e.target.closest("button")) burst(e.clientX, e.clientY, 12);
-});
-
-/* ---------- music ---------- */
-const song = $("#song");
-const musicBtn = $("#musicBtn");
-song.addEventListener("canplaythrough", () => { musicBtn.hidden = false; }, { once: true });
-function tryPlayMusic() {
-  song.play().then(() => musicBtn.classList.add("playing")).catch(() => {});
-}
-musicBtn.addEventListener("click", () => {
-  if (song.paused) tryPlayMusic();
-  else { song.pause(); musicBtn.classList.remove("playing"); }
 });
