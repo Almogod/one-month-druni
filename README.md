@@ -45,7 +45,7 @@ He turns to face her, waves and pops a 💗 when he catches up, and jumps when s
 
 To use your own character (e.g. a Shinchan GIF you have), add it as `images/runner.gif`
 (`.webp` or `.png` also work). You can also add a standing one as `images/runner-idle.gif`. It replaces Lil' Pie
-automatically and turns to face the direction it runs. Change `RUNNER_HEIGHT` in `script.js` to resize it.
+automatically and turns to face the direction it runs (set `RUNNER_FACES` to the way your picture faces). Change `RUNNER_HEIGHT` in `script.js` to resize it.
 A transparent background looks best.
 
 ## Viewing

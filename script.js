@@ -100,6 +100,7 @@ const SONG_TITLE = "Line Without a Hook · Ricky Montgomery";
 const RUNNER_FILES = ["images/runner.gif", "images/runner.webp", "images/runner.png"];
 const RUNNER_IDLE_FILES = ["images/runner-idle.gif", "images/runner-idle.webp", "images/runner-idle.png"];
 const RUNNER_HEIGHT = 110; // how tall (px) your GIF character appears
+const RUNNER_FACES = "left"; // which way your picture faces ("left" or "right"), so he turns the right way
 
 // What the "Back" button says while it runs away
 const NO_LINES = ["Back", "are you sure?", "really??", "think again 🥺", "wrong button!", "nope 🙅", "babydoo pls 🥹"];
@@ -595,7 +596,10 @@ $("#backHome").addEventListener("click", () => {
       if (!running) idleSince = now;
       setArt();
     }
-    if (Math.abs(vx) > 0.4) el.classList.toggle("left", vx < 0);
+    if (Math.abs(vx) > 0.4) {
+      const facesLeft = gifRun ? RUNNER_FACES === "left" : false;
+      el.classList.toggle("left", facesLeft ? vx > 0 : vx < 0);
+    }
     // happy heart when he catches up and waits
     if (!running && now - idleSince > 900 && now - lastLove > 3200) {
       lastLove = now;
