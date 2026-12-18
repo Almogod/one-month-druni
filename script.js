@@ -9,7 +9,25 @@ const PIN = "0236";
 const START_DATE = "2026-11-18";
 
 // Big background image on the home screen (optional — a red glow shows if missing)
-const HERO_IMAGE = "photos/hero.jpg";
+const HERO_IMAGE = "photos/6.jpg";
+
+// ▶ Play opens with these four, in this order, each with its title.
+// style: "whisper" (soft and subtle) · "elegant" · "cute" · "grand" (the big finish)
+const AWARDS = [
+  { img: "photos/1.jpg", style: "whisper", label: "",                         title: "the most stunning in the room" },
+  { img: "photos/2.jpg", style: "elegant", label: "and, of course",           title: "the most elegant in the room" },
+  { img: "photos/3.jpg", style: "cute",    label: "officially certified",     title: "the cutest in the whole universe" },
+  { img: "photos/4.jpg", style: "grand",   label: "and the award goes to…",   title: "the most stunning person in this universe" },
+];
+
+// …then a slideshow of the rest (the song keeps playing underneath)
+const SLIDESHOW = [
+  { img: "photos/5.jpg", sub: "That smile? That's the one I think about all day." },
+  { img: "photos/6.jpg", sub: "Walking in like she owns the place. (She does.)" },
+  { img: "photos/7.jpg", sub: "Pretty in every colour, every festival, every day." },
+  { img: "photos/8.jpg", sub: "Any street, any city — you're my favourite view." },
+  { img: "photos/9.jpg", sub: "Even your 'don't talk to me' look is cute, babydoo." },
+];
 
 // "Who's watching?" — every profile is her 💗
 // photo is optional: put e.g. photos/profile1.jpg and it replaces the emoji face
@@ -23,17 +41,17 @@ const PROFILES = [
 
 // "Continue Watching" — Season 1 episodes of your story
 const EPISODES = [
-  { title: "The First Hello",   img: "photos/1.jpg", mins: "24m", watched: 100,
+  { title: "The First Hello",   img: "photos/5.jpg", mins: "24m", watched: 100,
     desc: "Two strangers say hi. Neither of them knows this is the pilot of their favourite show." },
-  { title: "Late Night Calls",   img: "photos/2.jpg", mins: "3h 12m", watched: 100,
+  { title: "Late Night Calls",   img: "photos/3.jpg", mins: "3h 12m", watched: 100,
     desc: "'Okay, last 5 minutes' — said 14 times. Nobody hung up. Critics call it 'adorable'." },
-  { title: "Butterflies",        img: "photos/3.jpg", mins: "31m", watched: 100,
+  { title: "Butterflies",        img: "photos/8.jpg", mins: "31m", watched: 100,
     desc: "He realises he's smiling at his phone in public. Again." },
   { title: "Our First Date",     img: "photos/4.jpg", mins: "47m", watched: 100,
     desc: "Nervous hands, too much talking, and the best evening of the season." },
-  { title: "Officially Us",      img: "photos/5.jpg", mins: "52m", watched: 100,
+  { title: "Officially Us",      img: "photos/2.jpg", mins: "52m", watched: 100,
     desc: "The episode where 'you and me' quietly becomes 'us'." },
-  { title: "One Month Later",    img: "photos/6.jpg", mins: "∞", watched: 35,
+  { title: "One Month Later",    img: "photos/1.jpg", mins: "∞", watched: 35,
     desc: "Season finale… or just the beginning? Currently watching. Never stopping." },
 ];
 
@@ -53,11 +71,11 @@ const TOP10 = [
 
 // "Our Memories" row — add as many photos as you like
 const MEMORIES = [
-  { img: "photos/7.jpg",  caption: "my favourite smile" },
-  { img: "photos/8.jpg",  caption: "that day ✨" },
-  { img: "photos/9.jpg",  caption: "us being us" },
-  { img: "photos/10.jpg", caption: "cutest human alive" },
-  { img: "photos/11.jpg", caption: "forever ♾️" },
+  { img: "photos/5.jpg", caption: "my favourite smile" },
+  { img: "photos/6.jpg", caption: "main character energy ✨" },
+  { img: "photos/7.jpg", caption: "pujo pretty 🌸" },
+  { img: "photos/8.jpg", caption: "golden hour girl" },
+  { img: "photos/9.jpg", caption: "that look 😤💗" },
 ];
 
 // "Love Letters" row
@@ -79,16 +97,9 @@ const LETTERS = [
     <p>Goodnight, honeypie. 🌙</p>` },
 ];
 
-// Subtitles for the main "movie" (hero ▶ Play). Photos cycle behind them.
-const MOVIE_LINES = [
-  "Previously on One Month of Us…",
-  "A boy met a girl named Drunika.",
-  "He started calling her sweetiepie. Then cutiepie. Then babypie. Then honeypie. Then babydoo.",
-  "She pretended it was too much. (She loved it.)",
-  "Thirty-one days of calls, laughs, and 'okay last five minutes'.",
-  "And somewhere in there… he fell for her. Completely.",
-  "Happy 1 month, my love. This is only Season 1. 💗",
-];
+// Seconds each award photo / slideshow photo stays on screen
+const AWARD_SECONDS = 6;
+const SLIDE_SECONDS = 4.5;
 
 // Background song: save the audio file as music/our-song.mp3
 const SONG_TITLE = "Line Without a Hook · Ricky Montgomery";
@@ -189,7 +200,7 @@ function fadeIn(target = 0.55, ms = 2500) {
 // Must be called straight from a tap/click so phones allow audio.
 function playMusic(fade) {
   if (!song.paused) return;
-  if (fade) song.volume = 0;
+  if (fade) song.volume = 0; else if (song.volume === 0 || song.volume === 1) song.volume = 0.55;
   song.play().then(() => {
     musicBtn.classList.add("playing");
     if (fade) fadeIn();
@@ -320,7 +331,7 @@ $("#browse").addEventListener("scroll", (e) => $("#nav").classList.toggle("solid
 
 // hero image
 imageExists(HERO_IMAGE).then((ok) => {
-  if (ok) $("#heroBg").style.background = `url("${HERO_IMAGE}") center 25% / cover no-repeat`;
+  if (ok) $("#heroBg").style.background = `url("${HERO_IMAGE}") center 40% / cover no-repeat`;
 });
 
 // day counter
@@ -426,12 +437,17 @@ const stage = $("#stage");
 const subtitle = $("#subtitle");
 let timers = [], onEnd = null;
 
-function slideEl({ img, card, i }) {
+function slideEl({ img, card, award, i }) {
   const s = document.createElement("div");
   s.className = "slide";
   s.style.background = tint(i || 0);
   if (card) s.innerHTML = `<div class="slide-card"><div class="ep">${card.ep}</div><h2>${card.title}</h2></div>`;
   else s.innerHTML = `<span class="ph">💗</span>`;
+  if (award) {
+    s.classList.add("has-award");
+    s.insertAdjacentHTML("beforeend",
+      `<div class="award award-${award.style}">${award.label ? `<small>${award.label}</small>` : ""}<h3>${award.title}</h3></div>`);
+  }
   if (img) {
     imageExists(img).then((ok) => {
       if (!ok) return;
@@ -451,7 +467,9 @@ function runPlayer(title, slides, perSlide, end) {
   player.hidden = false;
   onEnd = end;
   $("#skipIntro").classList.toggle("gone", !slides[0].card);
-  const total = slides.length * perSlide;
+  const starts = [];
+  let total = 0;
+  slides.forEach((sl) => { starts.push(total); total += sl.ms || perSlide; });
   const bar = $("#barFill");
   bar.style.transition = "none"; bar.style.width = "0";
   requestAnimationFrame(() => { bar.style.transition = `width ${total}ms linear`; bar.style.width = "100%"; });
@@ -461,8 +479,12 @@ function runPlayer(title, slides, perSlide, end) {
     const sub = slides[k].sub;
     subtitle.innerHTML = sub ? `<span>${sub}</span>` : "";
     if (k > 0) $("#skipIntro").classList.add("gone");
+    const a = slides[k].award;
+    if (a && (a.style === "cute" || a.style === "grand")) {
+      timers.push(setTimeout(() => burst(innerWidth / 2, innerHeight * 0.72, a.style === "grand" ? 36 : 20), 1600));
+    }
   };
-  slides.forEach((_, k) => timers.push(setTimeout(() => showSlide(k), k * perSlide)));
+  slides.forEach((_, k) => timers.push(setTimeout(() => showSlide(k), starts[k])));
   timers.push(setTimeout(() => { const cb = onEnd; stopPlayer(); cb && cb(); }, total + 400));
 
   $("#skipIntro").onclick = () => {
@@ -485,11 +507,45 @@ function playEpisode(ep, i) {
 }
 
 function playMovie() {
-  const pics = [HERO_IMAGE, ...EPISODES.map((e) => e.img), ...MEMORIES.map((m) => m.img)];
-  const slides = [{ card: { ep: "DRUNIFLIX PRESENTS", title: "One Month of Us" }, i: 0 }];
-  MOVIE_LINES.forEach((line, k) => slides.push({ img: pics[(k + 1) % pics.length], sub: line, i: k + 1 }));
-  runPlayer("One Month of Us", slides, 4200, () => { $("#still").hidden = false; });
+  playMusic(false); // in case the song isn't on yet
+  const slides = [{ card: { ep: "DRUNIFLIX PRESENTS", title: "One Month of Us" }, i: 0, ms: 3500 }];
+  AWARDS.forEach((a, k) => slides.push({ img: a.img, award: a, i: k, ms: AWARD_SECONDS * 1000 }));
+  slides.push({ card: { ep: "AND NOW", title: "A Few More of My Favourites" }, i: 2, ms: 3000 });
+  SLIDESHOW.forEach((p, k) => slides.push({ img: p.img, sub: p.sub, i: k + 3, ms: SLIDE_SECONDS * 1000 }));
+  slides.push({ card: { ep: "HAPPY 1 MONTH", title: "My Sweetiepie 💗" }, i: 0, ms: 3500 });
+  runPlayer("One Month of Us", slides, 4500, () => { $("#still").hidden = false; });
 }
+
+function playAward(a, k) {
+  playMusic(false);
+  runPlayer(`🏆 ${a.title}`, [{ img: a.img, award: a, i: k, ms: AWARD_SECONDS * 1000 }], 0, null);
+}
+
+// row: award winners
+AWARDS.forEach((a, k) => {
+  const t = document.createElement("button");
+  t.className = "award-tile";
+  t.innerHTML = `<div class="poster"><span class="ph">🏆</span><span class="n-mark">D</span>
+      <span class="trophy">🏆 WINNER</span><span class="aw-title">${a.title}</span></div>`;
+  fillImage($(".poster", t), a.img);
+  t.addEventListener("click", () => playAward(a, k));
+  $("#trackAwards").appendChild(t);
+});
+
+// finale: her photos keep drifting by behind the message
+(function finaleSlideshow() {
+  const box = $("#finaleBg");
+  const pics = [...AWARDS.map((a) => a.img), ...SLIDESHOW.map((p) => p.img)];
+  pics.forEach((src) => { const d = document.createElement("div"); d.style.backgroundImage = `url('${src}')`; box.appendChild(d); });
+  let k = 0;
+  const layers = [...box.children];
+  setInterval(() => {
+    if ($("#finale").hidden) return;
+    layers.forEach((l, j) => l.classList.toggle("on", j === k));
+    k = (k + 1) % layers.length;
+  }, 3500);
+  layers[0] && layers[0].classList.add("on");
+})();
 
 /* ---------- are you still watching? ---------- */
 const yesBtn = $("#yesBtn"), noBtn = $("#noBtn");

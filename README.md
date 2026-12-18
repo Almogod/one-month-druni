@@ -50,3 +50,11 @@ A transparent background looks best.
 
 ## Viewing
 Open `index.html`, or host it free with GitHub Pages (Settings → Pages → deploy from this branch).
+
+## The ▶ Play movie
+1. Four "award" photos (`photos/1.jpg`–`4.jpg`), each with its own title: the most stunning in the room →
+   the most elegant in the room → the cutest in the whole universe → the most stunning person in this universe
+2. A slideshow of `photos/5.jpg`–`9.jpg` with subtitles
+3. "Are you still watching…?" → finale, with her photos drifting behind it
+
+Change the titles, captions, order and timing in `AWARDS`, `SLIDESHOW`, `AWARD_SECONDS` and `SLIDE_SECONDS` at the top of `script.js`.

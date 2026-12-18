@@ -398,3 +398,91 @@ a { color: inherit; text-decoration: none; }
 .eq i:nth-child(2) { animation-delay: -.3s; }
 .eq i:nth-child(3) { animation-delay: -.55s; }
 @keyframes eq { from { height: 4px; } to { height: 18px; } }
+
+/* ---------- award reveals (▶ Play) ---------- */
+.slide.has-award::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background: linear-gradient(to top, rgba(0,0,0,.78) 0%, rgba(0,0,0,0) 42%);
+}
+.award {
+  position: absolute; left: 50%; bottom: 12%; z-index: 3;
+  width: min(92%, 760px); transform: translateX(-50%); text-align: center;
+  opacity: 0;
+}
+.slide.on .award { animation: awardIn 1.4s cubic-bezier(.2,.8,.2,1) forwards; }
+@keyframes awardIn { from { opacity: 0; transform: translate(-50%, 14px); filter: blur(4px); } to { opacity: 1; transform: translate(-50%, 0); filter: blur(0); } }
+.award small { display: block; margin-bottom: 4px; }
+.award h3 { font-weight: 400; text-shadow: 0 2px 14px rgba(0,0,0,.8); }
+
+/* 1 · subtle: a soft whisper that drifts in late */
+.award-whisper { bottom: 9%; }
+.slide.on .award-whisper { animation-duration: 2.2s; animation-delay: 1s; }
+.award-whisper h3 {
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 500;
+  font-size: clamp(1.3rem, 4.6vw, 2rem); letter-spacing: .5px; color: rgba(255,255,255,.88);
+}
+
+/* 2 · elegant: gold serif */
+.slide.on .award-elegant { animation-delay: .9s; }
+.award-elegant small { font-size: .78rem; letter-spacing: 4px; text-transform: uppercase; color: #cdb98a; }
+.award-elegant h3 {
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600;
+  font-size: clamp(1.9rem, 7vw, 3rem); color: #f1dfb2; line-height: 1.05;
+}
+
+/* 3 · cute: pink handwriting with a wiggle */
+.slide.on .award-cute { animation-delay: .8s; }
+.award-cute small { font-size: .8rem; letter-spacing: 3px; text-transform: uppercase; color: #ffb3c7; }
+.award-cute h3 {
+  font-family: "Caveat", cursive; font-size: clamp(2.3rem, 9vw, 3.6rem); color: #ff9ec0; line-height: 1;
+  display: inline-block;
+}
+.slide.on .award-cute h3 { animation: wiggle 1.6s ease-in-out 2.2s infinite; }
+@keyframes wiggle { 0%,100% { transform: rotate(-2deg) scale(1); } 50% { transform: rotate(2deg) scale(1.05); } }
+
+/* 4 · grand: the big finish */
+.slide.on .award-grand { animation-delay: .7s; }
+.award-grand small {
+  font-family: var(--logo); font-size: clamp(1rem, 3.6vw, 1.4rem); letter-spacing: 5px; color: #ff5a66;
+  text-shadow: 0 0 8px #000, 0 1px 3px #000;
+}
+.award-grand h3 {
+  font-family: var(--logo); font-size: clamp(2.4rem, 10vw, 4.6rem); line-height: .95; letter-spacing: 1px;
+  color: #fff; text-shadow: 0 0 24px rgba(229,9,20,.75), 0 4px 18px #000;
+}
+.slide.on .award-grand h3 { animation: glow 2s ease-in-out 1.8s infinite alternate; }
+@keyframes glow { to { text-shadow: 0 0 40px rgba(255,60,90,.95), 0 4px 18px #000; } }
+
+/* ---------- award winners row ---------- */
+.award-tile { flex: 0 0 auto; scroll-snap-align: start; transition: transform .3s; text-align: left; }
+.award-tile:hover, .award-tile:focus-visible { transform: scale(1.05); outline: none; }
+.award-tile .poster {
+  position: relative; width: clamp(140px, 36vw, 200px); aspect-ratio: 2/3; border-radius: 6px; overflow: hidden;
+  background: linear-gradient(135deg, #5b0d1a, #0b0b0b); display: grid; place-items: center;
+  box-shadow: 0 8px 20px rgba(0,0,0,.6);
+}
+.award-tile .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
+.award-tile .poster::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.85), transparent 55%); }
+.award-tile .ph { font-size: 2.6rem; }
+.award-tile .n-mark { position: absolute; top: 6px; left: 8px; z-index: 2; font-size: 1.3rem; }
+.award-tile .trophy {
+  position: absolute; top: 8px; right: 8px; z-index: 2; font-size: .62rem; font-weight: 800; letter-spacing: 1px;
+  background: #c9a227; color: #1a1300; padding: 3px 6px; border-radius: 3px;
+}
+.award-tile .aw-title {
+  position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 2;
+  font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 600; font-size: 1.15rem; line-height: 1.1;
+}
+
+/* thumbnails of portrait photos: keep faces in frame */
+.thumb img, .modal-media img { object-position: center 30%; }
+
+/* ---------- finale photo backdrop ---------- */
+.finale { overflow: hidden; }
+.finale-bg { position: absolute; inset: 0; z-index: 0; }
+.finale-bg div {
+  position: absolute; inset: -4%; background-size: cover; background-position: center 30%;
+  opacity: 0; transition: opacity 1.6s ease; filter: brightness(.32) saturate(1.1);
+}
+.finale-bg div.on { opacity: 1; animation: kenburns 8s ease-out forwards; }
+.finale-inner { position: relative; z-index: 1; }
