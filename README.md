@@ -43,8 +43,10 @@ The title shown is set by `SONG_TITLE` in `script.js`.
 A cartoon kid ("Lil' Pie") chases her mouse, or her finger on a phone, all over every screen.
 He turns to face her, waves and pops a 💗 when he catches up, and jumps when she taps him.
 
-To use your own character instead, add a transparent running GIF as `images/runner.gif`
-(optionally a standing one as `images/runner-idle.gif`). It replaces Lil' Pie automatically.
+To use your own character (e.g. a Shinchan GIF you have), add it as `images/runner.gif`
+(`.webp` or `.png` also work). You can also add a standing one as `images/runner-idle.gif`. It replaces Lil' Pie
+automatically and turns to face the direction it runs. Change `RUNNER_HEIGHT` in `script.js` to resize it.
+A transparent background looks best.
 
 ## Viewing
 Open `index.html`, or host it free with GitHub Pages (Settings → Pages → deploy from this branch).

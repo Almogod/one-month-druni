@@ -96,8 +96,10 @@ const SONG_TITLE = "Line Without a Hook · Ricky Montgomery";
 // The little runner that chases her cursor / finger.
 // Drop a running GIF at images/runner.gif (and optionally a standing one at
 // images/runner-idle.gif) and it replaces the built-in cartoon kid.
-const RUNNER_GIF = "images/runner.gif";
-const RUNNER_IDLE_GIF = "images/runner-idle.gif";
+// .gif, .webp or .png all work.
+const RUNNER_FILES = ["images/runner.gif", "images/runner.webp", "images/runner.png"];
+const RUNNER_IDLE_FILES = ["images/runner-idle.gif", "images/runner-idle.webp", "images/runner-idle.png"];
+const RUNNER_HEIGHT = 110; // how tall (px) your GIF character appears
 
 // What the "Back" button says while it runs away
 const NO_LINES = ["Back", "are you sure?", "really??", "think again 🥺", "wrong button!", "nope 🙅", "babydoo pls 🥹"];
@@ -526,7 +528,7 @@ $("#backHome").addEventListener("click", () => {
 (function runner() {
   const el = $("#runner");
   const art = $("#runnerArt");
-  const W = 64, H = 84;
+  let W = 64, H = 84;
   let x = 30, y = innerHeight - H - 30;     // current position (top-left)
   let tx = x, ty = y;                       // target
   let vx = 0, vy = 0;
@@ -534,12 +536,21 @@ $("#backHome").addEventListener("click", () => {
   let gifRun = null, gifIdle = null;
 
   // swap in GIFs if they exist
-  imageExists(RUNNER_GIF).then((ok) => {
-    if (!ok) return;
-    gifRun = RUNNER_GIF;
-    imageExists(RUNNER_IDLE_GIF).then((ok2) => { gifIdle = ok2 ? RUNNER_IDLE_GIF : null; setArt(); });
-    art.innerHTML = `<img src="${RUNNER_GIF}" alt="">`;
+  const firstExisting = async (list) => { for (const f of list) if (await imageExists(f)) return f; return null; };
+  firstExisting(RUNNER_FILES).then(async (run) => {
+    if (!run) return;
+    gifRun = run;
+    gifIdle = await firstExisting(RUNNER_IDLE_FILES);
+    art.innerHTML = `<img src="${run}" alt="">`;
+    const img = art.querySelector("img");
+    img.onload = () => {
+      // size the runner box to the GIF's shape
+      H = RUNNER_HEIGHT; W = Math.round(H * (img.naturalWidth / img.naturalHeight || 1));
+      el.style.width = W + "px"; el.style.height = H + "px";
+      img.onload = null;
+    };
     el.classList.add("gif");
+    setArt();
   });
   function setArt() {
     if (!gifRun) return;
