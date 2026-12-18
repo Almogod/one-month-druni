@@ -33,7 +33,18 @@ All photos also play in the ▶ Play movie.
 Everything personal is at the top of `script.js`: `PIN`, `START_DATE`, profile names,
 episode titles/descriptions, Top 10 reasons, memory captions, love letters and the movie subtitles.
 
-**Music:** add a song as `music/our-song.mp3`. It starts after the PIN is entered, and a ♫ button appears top-right.
+## Background song
+Save **"Line Without a Hook" by Ricky Montgomery** as `music/our-song.mp3`.
+It fades in as soon as she taps **Tap to start**, loops in the background, and shows a
+"Now playing" pop-up. The ♫ button (top-right on the home screen) pauses and resumes it.
+The title shown is set by `SONG_TITLE` in `script.js`.
+
+## The little runner
+A cartoon kid ("Lil' Pie") chases her mouse, or her finger on a phone, all over every screen.
+He turns to face her, waves and pops a 💗 when he catches up, and jumps when she taps him.
+
+To use your own character instead, add a transparent running GIF as `images/runner.gif`
+(optionally a standing one as `images/runner-idle.gif`). It replaces Lil' Pie automatically.
 
 ## Viewing
 Open `index.html`, or host it free with GitHub Pages (Settings → Pages → deploy from this branch).

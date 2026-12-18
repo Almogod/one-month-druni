@@ -90,6 +90,15 @@ const MOVIE_LINES = [
   "Happy 1 month, my love. This is only Season 1. 💗",
 ];
 
+// Background song: save the audio file as music/our-song.mp3
+const SONG_TITLE = "Line Without a Hook · Ricky Montgomery";
+
+// The little runner that chases her cursor / finger.
+// Drop a running GIF at images/runner.gif (and optionally a standing one at
+// images/runner-idle.gif) and it replaces the built-in cartoon kid.
+const RUNNER_GIF = "images/runner.gif";
+const RUNNER_IDLE_GIF = "images/runner-idle.gif";
+
 // What the "Back" button says while it runs away
 const NO_LINES = ["Back", "are you sure?", "really??", "think again 🥺", "wrong button!", "nope 🙅", "babydoo pls 🥹"];
 
@@ -159,14 +168,39 @@ function tudum() {
 /* ---------- music ---------- */
 const song = $("#song");
 const musicBtn = $("#musicBtn");
-song.addEventListener("canplaythrough", () => { musicBtn.hidden = false; }, { once: true });
-function playMusic() { song.volume = 0.6; song.play().then(() => musicBtn.classList.add("playing")).catch(() => {}); }
+$("#songTitle").textContent = SONG_TITLE;
+let songReady = false, toastShown = false;
+song.addEventListener("canplay", () => { songReady = true; musicBtn.hidden = false; }, { once: true });
+
+function nowPlayingToast() {
+  if (toastShown) return;
+  toastShown = true;
+  const t = $("#nowPlaying");
+  t.classList.add("show");
+  setTimeout(() => t.classList.remove("show"), 4500);
+}
+function fadeIn(target = 0.55, ms = 2500) {
+  const steps = 25; let k = 0;
+  const iv = setInterval(() => { k++; song.volume = Math.min(target, (target * k) / steps); if (k >= steps) clearInterval(iv); }, ms / steps);
+}
+// Must be called straight from a tap/click so phones allow audio.
+function playMusic(fade) {
+  if (!song.paused) return;
+  if (fade) song.volume = 0;
+  song.play().then(() => {
+    musicBtn.classList.add("playing");
+    if (fade) fadeIn();
+    nowPlayingToast();
+  }).catch(() => {});
+}
 musicBtn.addEventListener("click", () => {
-  if (song.paused) playMusic(); else { song.pause(); musicBtn.classList.remove("playing"); }
+  if (song.paused) { song.volume = 0.55; playMusic(false); }
+  else { song.pause(); musicBtn.classList.remove("playing"); }
 });
 
 /* ---------- 0 → 1: start + logo intro ---------- */
 $("#startBtn").addEventListener("click", () => {
+  playMusic(true);          // song starts softly under the logo intro
   show("intro");
   const logo = $("#introLogo");
   logo.classList.remove("go"); void logo.offsetWidth; logo.classList.add("go");
@@ -487,3 +521,78 @@ $("#backHome").addEventListener("click", () => {
   noBtn.classList.remove("runaway"); noBtn.style.left = noBtn.style.top = ""; noBtn.textContent = "Back";
   yesBtn.style.transform = ""; noCount = 0;
 });
+
+/* ---------- little runner that chases the cursor / finger ---------- */
+(function runner() {
+  const el = $("#runner");
+  const art = $("#runnerArt");
+  const W = 64, H = 84;
+  let x = 30, y = innerHeight - H - 30;     // current position (top-left)
+  let tx = x, ty = y;                       // target
+  let vx = 0, vy = 0;
+  let running = false, idleSince = performance.now(), lastLove = 0;
+  let gifRun = null, gifIdle = null;
+
+  // swap in GIFs if they exist
+  imageExists(RUNNER_GIF).then((ok) => {
+    if (!ok) return;
+    gifRun = RUNNER_GIF;
+    imageExists(RUNNER_IDLE_GIF).then((ok2) => { gifIdle = ok2 ? RUNNER_IDLE_GIF : null; setArt(); });
+    art.innerHTML = `<img src="${RUNNER_GIF}" alt="">`;
+    el.classList.add("gif");
+  });
+  function setArt() {
+    if (!gifRun) return;
+    const want = running || !gifIdle ? gifRun : gifIdle;
+    const img = art.querySelector("img");
+    if (img && !img.src.endsWith(want)) img.src = want;
+  }
+
+  // keep a little distance so it runs up *next to* the pointer, not under it
+  function aim(px, py) {
+    const side = px > x + W / 2 ? -1 : 1;
+    tx = px - W / 2 + side * 46;
+    ty = py - H + 30;
+  }
+  addEventListener("pointermove", (e) => aim(e.clientX, e.clientY), { passive: true });
+  addEventListener("pointerdown", (e) => {
+    aim(e.clientX, e.clientY);
+    // tap near him → he jumps with a heart
+    const dx = e.clientX - (x + W / 2), dy = e.clientY - (y + H / 2);
+    if (Math.hypot(dx, dy) < 70) {
+      el.classList.remove("jump", "love"); void el.offsetWidth; el.classList.add("jump", "love");
+    }
+  }, { passive: true });
+  addEventListener("resize", () => { tx = Math.min(tx, innerWidth - W); ty = Math.min(ty, innerHeight - H); });
+
+  function tick(now) {
+    tx = Math.max(0, Math.min(innerWidth - W, tx));
+    ty = Math.max(0, Math.min(innerHeight - H, ty));
+    const dx = tx - x, dy = ty - y;
+    const dist = Math.hypot(dx, dy);
+    // springy chase with a top speed — excited but not teleporting
+    vx = vx * 0.82 + dx * 0.018;
+    vy = vy * 0.82 + dy * 0.018;
+    const sp = Math.hypot(vx, vy), max = 11;
+    if (sp > max) { vx *= max / sp; vy *= max / sp; }
+    x += vx; y += vy;
+
+    const nowRunning = dist > 6 && sp > 0.6;
+    if (nowRunning !== running) {
+      running = nowRunning;
+      el.classList.toggle("running", running);
+      if (!running) idleSince = now;
+      setArt();
+    }
+    if (Math.abs(vx) > 0.4) el.classList.toggle("left", vx < 0);
+    // happy heart when he catches up and waits
+    if (!running && now - idleSince > 900 && now - lastLove > 3200) {
+      lastLove = now;
+      el.classList.remove("love"); void el.offsetWidth; el.classList.add("love");
+    }
+    el.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+  setTimeout(() => el.classList.add("ready"), 300);
+})();
