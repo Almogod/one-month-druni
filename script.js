@@ -27,7 +27,17 @@ const SLIDESHOW = [
   { img: "photos/7.jpg", sub: "Pretty in every colour, every festival, every day." },
   { img: "photos/8.jpg", sub: "Any street, any city — you're my favourite view." },
   { img: "photos/9.jpg", sub: "Even your 'don't talk to me' look is cute, babydoo." },
+  { img: "photos/10.jpg", sub: "That pout could end wars. It definitely ended me." },
+  { img: "photos/11.jpg", sub: "Those eyes, over those glasses… I'm done for." },
+  { img: "photos/12.jpg", sub: "Same sweet heart, same puppy love — just a little taller now." },
+  { img: "photos/13.jpg", sub: "My silly goof. Never stop being you." },
+  { img: "photos/14.jpg", sub: "Us. My favourite picture of all." },
+  { img: "photos/15.jpg", sub: "Marked. Claimed. Yours. 💋" },
+  { img: "photos/16.png", sub: "Even the filters can't keep up with you." },
 ];
+
+// Transitions the slideshow cycles through
+const SLIDE_EFFECTS = ["zoom", "left", "polaroid", "iris", "rotate", "right", "blur", "polaroid"];
 
 // "Who's watching?" — every profile is her 💗
 // photo is optional: put e.g. photos/profile1.jpg and it replaces the emoji face
@@ -39,32 +49,26 @@ const PROFILES = [
   { name: "Babydoo",    face: "🧸", color: "#bb6bd9", photo: "photos/profile5.jpg" },
 ];
 
-// "Continue Watching" — Season 1 episodes of your story
-const EPISODES = [
-  { title: "The First Hello",   img: "photos/5.jpg", mins: "24m", watched: 100,
-    desc: "Two strangers say hi. Neither of them knows this is the pilot of their favourite show." },
-  { title: "Late Night Calls",   img: "photos/3.jpg", mins: "3h 12m", watched: 100,
-    desc: "'Okay, last 5 minutes' — said 14 times. Nobody hung up. Critics call it 'adorable'." },
-  { title: "Butterflies",        img: "photos/8.jpg", mins: "31m", watched: 100,
-    desc: "He realises he's smiling at his phone in public. Again." },
-  { title: "Our First Date",     img: "photos/4.jpg", mins: "47m", watched: 100,
-    desc: "Nervous hands, too much talking, and the best evening of the season." },
-  { title: "Officially Us",      img: "photos/2.jpg", mins: "52m", watched: 100,
-    desc: "The episode where 'you and me' quietly becomes 'us'." },
-  { title: "One Month Later",    img: "photos/1.jpg", mins: "∞", watched: 35,
-    desc: "Season finale… or just the beginning? Currently watching. Never stopping." },
+// "Hall of Fame" row (replaces Continue Watching). Tap one to see it full-screen with its title.
+const HALL_OF_FAME = [
+  { img: "photos/10.jpg", style: "grand",   label: "all-time record",    title: "the greatest pout ever" },
+  { img: "photos/11.jpg", style: "cute",    label: "no competition",     title: "the cutest ever" },
+  { img: "photos/12.jpg", style: "elegant", label: "then & now",         title: "the greatest transformation" },
+  { img: "photos/14.jpg", style: "elegant", label: "certified",          title: "your official admirer for life" },
+  { img: "photos/15.jpg", style: "cute",    label: "signed & sealed 💋", title: "I am your property" },
+  { img: "photos/16.png", style: "grand",   label: "now presenting",     title: "the filter era" },
 ];
 
 // Top 10 reasons (shown with the giant numbers)
 const TOP10 = [
   { emo: "😊", text: "Your smile fixes my whole day" },
-  { emo: "🗣️", text: "The way you say my name" },
-  { emo: "😂", text: "You laugh at my worst jokes" },
-  { emo: "🌙", text: "Your sleepy goodnight voice" },
-  { emo: "🫶", text: "How you care about everyone" },
-  { emo: "🥺", text: "That face you make when you want something" },
+  { emo: "🥹", text: "When you call me “baby, mera baby”" },
+  { emo: "🏃‍♀️", text: "You keep up with me" },
+  { emo: "🌙", text: "You become sooo cute at night" },
+  { emo: "🫶", text: "How you care for everyone with your whole heart" },
+  { emo: "🕊️", text: "The sukoon I have with you in all the chaos" },
   { emo: "✨", text: "You make ordinary days feel special" },
-  { emo: "🤍", text: "You're patient with me" },
+  { emo: "🎧", text: "You listen to all my yapping" },
   { emo: "🌸", text: "Literally your everything" },
   { emo: "💗", text: "You chose me" },
 ];
@@ -91,10 +95,11 @@ const LETTERS = [
     <p>Call me. Even if it's 3am. Especially if it's 3am.</p>` },
   { title: "Open when you're sad", icon: "🌧️", body: `
     <p>Hey cutiepie. Whatever it is, it's not bigger than us.</p>
-    <p>You are loved, so so much. Now go drink some water and let me make you laugh. 🥹</p>` },
+    <p>You are loved, so so much. Come here — let me hold you until the world goes quiet again. You don't have to be okay right now; just let me love you through it.</p>
+    <p>I'm right here, always. Your hand in mine, your head on my shoulder, for as long as you need. 🤍</p>` },
   { title: "Open when you can't sleep", icon: "🌙", body: `
-    <p>Counting sheep is boring. Count the reasons I love you instead — you'll run out of night before I run out of reasons.</p>
-    <p>Goodnight, honeypie. 🌙</p>` },
+    <p>Close your eyes and imagine me right there next to you — your head on my chest, my fingers in your hair, my heartbeat slowing down to match yours.</p>
+    <p>Wherever you are tonight, I'm probably awake thinking about you too. Goodnight, honeypie. Dream of us. 🌙</p>` },
 ];
 
 // Seconds each award photo / slideshow photo stays on screen
@@ -322,7 +327,6 @@ function enterBrowse() {
   nav.style.background = chosen.color;
   nav.innerHTML = `<span class="face">${chosen.face}</span>`;
   applyAvatarPhoto(nav, chosen);
-  $(".who").textContent = chosen.name;
   show("browse");
 }
 
@@ -338,26 +342,15 @@ imageExists(HERO_IMAGE).then((ok) => {
 const day = Math.max(1, Math.floor((Date.now() - new Date(START_DATE + "T00:00").getTime()) / 86400000) + 1);
 $("#dayCount").textContent = day;
 
-// row: episodes
-EPISODES.forEach((ep, i) => {
+// row: hall of fame
+HALL_OF_FAME.forEach((a, k) => {
   const t = document.createElement("button");
-  t.className = "tile";
-  t.innerHTML = `
-    <div class="thumb" style="background:${tint(i)}">
-      <span class="ph">🎬</span><span class="n-mark">D</span>
-      <span class="label">EP ${i + 1}</span><span class="play-ico">▶</span>
-    </div>
-    <div class="progress"><div style="width:${ep.watched}%"></div></div>
-    <div class="tile-info"><b>E${i + 1} · ${ep.title}</b>${ep.mins}</div>`;
-  fillImage($(".thumb", t), ep.img);
-  t.addEventListener("click", () => openModal({
-    img: ep.img, i, icon: "🎬",
-    meta: `<span class="match">100% Match</span><span>S1:E${i + 1}</span><span>${ep.mins}</span>`,
-    title: `Episode ${i + 1}: ${ep.title}`,
-    text: `<p>${ep.desc}</p>`,
-    play: () => playEpisode(ep, i),
-  }));
-  $("#trackStory").appendChild(t);
+  t.className = "award-tile";
+  t.innerHTML = `<div class="poster"><span class="ph">💗</span><span class="n-mark">D</span>
+      <span class="trophy fame">🔥 HALL OF FAME</span><span class="aw-title">${a.title}</span></div>`;
+  fillImage($(".poster", t), a.img);
+  t.addEventListener("click", () => playAward(a, k));
+  $("#trackFame").appendChild(t);
 });
 
 // row: top 10
@@ -437,9 +430,9 @@ const stage = $("#stage");
 const subtitle = $("#subtitle");
 let timers = [], onEnd = null;
 
-function slideEl({ img, card, award, i }) {
+function slideEl({ img, card, award, fx, i }) {
   const s = document.createElement("div");
-  s.className = "slide";
+  s.className = "slide" + (fx ? " fx-" + fx : "");
   s.style.background = tint(i || 0);
   if (card) s.innerHTML = `<div class="slide-card"><div class="ep">${card.ep}</div><h2>${card.title}</h2></div>`;
   else s.innerHTML = `<span class="ph">💗</span>`;
@@ -477,7 +470,8 @@ function runPlayer(title, slides, perSlide, end) {
   const showSlide = (k) => {
     els.forEach((e, j) => e.classList.toggle("on", j === k));
     const sub = slides[k].sub;
-    subtitle.innerHTML = sub ? `<span>${sub}</span>` : "";
+    subtitle.innerHTML = sub ? `<span class="sub-in">${sub}</span>` : "";
+    if (slides[k].fx) floatHearts(7);
     if (k > 0) $("#skipIntro").classList.add("gone");
     const a = slides[k].award;
     if (a && (a.style === "cute" || a.style === "grand")) {
@@ -499,11 +493,20 @@ function stopPlayer(keepOpen) {
 }
 $("#playerBack").addEventListener("click", () => stopPlayer());
 
-function playEpisode(ep, i) {
-  runPlayer(`S1:E${i + 1} “${ep.title}”`, [
-    { card: { ep: `SEASON 1 · EPISODE ${i + 1}`, title: ep.title }, i },
-    { img: ep.img, sub: ep.desc, i },
-  ], 4500, null);
+// little hearts & sparkles drifting up over the slideshow
+function floatHearts(n) {
+  const glyphs = ["💗", "✨", "💕", "🤍", "💖"];
+  for (let j = 0; j < n; j++) {
+    const h = document.createElement("span");
+    h.className = "float-up";
+    h.textContent = glyphs[j % glyphs.length];
+    h.style.left = 5 + Math.random() * 90 + "%";
+    h.style.fontSize = 14 + Math.random() * 18 + "px";
+    h.style.animationDelay = Math.random() * 1.8 + "s";
+    h.style.setProperty("--sway", (Math.random() * 60 - 30) + "px");
+    player.appendChild(h);
+    setTimeout(() => h.remove(), 6500);
+  }
 }
 
 function playMovie() {
@@ -511,7 +514,7 @@ function playMovie() {
   const slides = [{ card: { ep: "DRUNIFLIX PRESENTS", title: "One Month of Us" }, i: 0, ms: 3500 }];
   AWARDS.forEach((a, k) => slides.push({ img: a.img, award: a, i: k, ms: AWARD_SECONDS * 1000 }));
   slides.push({ card: { ep: "AND NOW", title: "A Few More of My Favourites" }, i: 2, ms: 3000 });
-  SLIDESHOW.forEach((p, k) => slides.push({ img: p.img, sub: p.sub, i: k + 3, ms: SLIDE_SECONDS * 1000 }));
+  SLIDESHOW.forEach((p, k) => slides.push({ img: p.img, sub: p.sub, fx: SLIDE_EFFECTS[k % SLIDE_EFFECTS.length], i: k + 3, ms: SLIDE_SECONDS * 1000 }));
   slides.push({ card: { ep: "HAPPY 1 MONTH", title: "My Sweetiepie 💗" }, i: 0, ms: 3500 });
   runPlayer("One Month of Us", slides, 4500, () => { $("#still").hidden = false; });
 }
