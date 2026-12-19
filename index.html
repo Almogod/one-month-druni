@@ -15,7 +15,24 @@
   <audio id="song" src="music/our-song.mp3" loop preload="auto"></audio>
 
   <!-- 0. TAP TO START (needed so music + sound can play) -->
-  <section class="screen start active" id="start">
+  <!-- COUNTDOWN: the site stays locked until the premiere -->
+  <section class="screen countdown active" id="countdown">
+    <div class="cd-inner">
+      <div class="logo big">DRUNIFLIX</div>
+      <p class="cd-eyebrow">a special premiere for one viewer only</p>
+      <h1 class="cd-title">One Month of Us</h1>
+      <p class="cd-sub">Premieres <b>20 December · 2:36 AM</b></p>
+      <div class="cd-clock" id="cdClock">
+        <div class="cd-days"><b id="cdD">0</b><span>days</span></div>
+        <div><b id="cdH">00</b><span>hours</span></div>
+        <div><b id="cdM">00</b><span>minutes</span></div>
+        <div><b id="cdS">00</b><span>seconds</span></div>
+      </div>
+      <p class="cd-note" id="cdNote">come back when the clock hits zero, sweetiepie 💗</p>
+    </div>
+  </section>
+
+  <section class="screen start" id="start">
     <div class="start-inner">
       <div class="logo big">DRUNIFLIX</div>
       <p>a special premiere for one viewer only</p>

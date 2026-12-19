@@ -5,6 +5,11 @@
 // The 4-digit profile PIN
 const PIN = "0236";
 
+// The site stays locked behind a countdown until this moment (India time, +05:30).
+const UNLOCK_AT = "2026-12-20T02:36:00+05:30";
+// To test before then, open the site with ?preview=sweetiepie at the end of the link.
+const PREVIEW_KEY = "sweetiepie";
+
 // The day you two started (YYYY-MM-DD). Used for the "Day X" counter.
 const START_DATE = "2026-11-18";
 
@@ -167,6 +172,48 @@ function burst(x, y, n = 24) {
   }
 }
 const burstFrom = (el, n) => { const r = el.getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, n); };
+
+/* ---------- countdown lock ---------- */
+(async function countdown() {
+  const unlockAt = new Date(UNLOCK_AT).getTime();
+  const params = new URLSearchParams(location.search);
+  if (params.get("preview") === PREVIEW_KEY) { show("start"); return; }
+
+  // Use the web server's clock, so changing the phone's time doesn't open it early.
+  let offset = 0;
+  try {
+    const res = await fetch(location.href.split("#")[0], { method: "HEAD", cache: "no-store" });
+    const serverDate = res.headers.get("Date");
+    if (serverDate) offset = new Date(serverDate).getTime() - Date.now();
+  } catch (e) { /* opened as a local file: fall back to this device's clock */ }
+  const now = () => Date.now() + offset;
+
+  if (now() >= unlockAt) { show("start"); return; }
+
+  const pad = (n) => String(n).padStart(2, "0");
+  let done = false;
+  const tick = () => {
+    const left = Math.max(0, Math.floor((unlockAt - now()) / 1000));
+    const d = Math.floor(left / 86400);
+    $("#cdD").textContent = d;
+    $(".cd-days").hidden = d === 0;
+    $("#cdH").textContent = pad(Math.floor((left % 86400) / 3600));
+    $("#cdM").textContent = pad(Math.floor((left % 3600) / 60));
+    $("#cdS").textContent = pad(left % 60);
+    if (left === 0 && !done) {
+      done = true;
+      clearInterval(iv);
+      $("#cdNote").textContent = "it's time, my love 💗";
+      $("#cdClock").classList.add("zero");
+      burst(innerWidth / 2, innerHeight / 2, 50);
+      setTimeout(() => burst(innerWidth / 3, innerHeight / 3, 30), 500);
+      setTimeout(() => burst(innerWidth * 0.66, innerHeight / 3, 30), 900);
+      setTimeout(() => show("start"), 2600);
+    }
+  };
+  tick();
+  const iv = setInterval(tick, 1000);
+})();
 
 function show(id) {
   $$(".screen").forEach((s) => s.classList.toggle("active", s.id === id));

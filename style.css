@@ -551,3 +551,27 @@ a { color: inherit; text-decoration: none; }
   display: grid; place-items: center; font-size: .95rem;
 }
 .award-tile .trophy.mesmer { background: linear-gradient(90deg, #b06ab3, #e85d9a); color: #fff; }
+
+/* ---------- countdown lock ---------- */
+.countdown {
+  display: grid; place-items: center; text-align: center; padding: 24px;
+  background: radial-gradient(ellipse at center, #2a0306 0%, #000 72%);
+}
+.cd-inner { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.cd-eyebrow { color: #aaa; letter-spacing: 1px; }
+.cd-title { font-family: var(--logo); font-weight: 400; font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: .95; letter-spacing: 1px; }
+.cd-sub { color: #ddd; }
+.cd-sub b { color: #fff; }
+.cd-clock { display: flex; gap: 10px; margin: 14px 0 6px; }
+.cd-clock div {
+  min-width: 74px; padding: 12px 8px 10px; border-radius: 8px;
+  background: rgba(255,255,255,.05); border: 1px solid rgba(229,9,20,.35);
+  box-shadow: 0 0 24px rgba(229,9,20,.18) inset;
+}
+.cd-clock b { display: block; font-family: var(--logo); font-weight: 400; font-size: clamp(2.4rem, 11vw, 3.4rem); line-height: 1; color: #fff; font-variant-numeric: tabular-nums; }
+.cd-clock span { font-size: .68rem; letter-spacing: 2px; text-transform: uppercase; color: #999; }
+.cd-clock div:last-child b { color: var(--red); text-shadow: 0 0 18px rgba(229,9,20,.6); }
+.cd-clock.zero div { animation: cdPulse .5s ease-in-out 4 alternate; border-color: var(--red); }
+@keyframes cdPulse { to { transform: scale(1.12); box-shadow: 0 0 30px rgba(229,9,20,.7); } }
+.cd-note { font-family: "Caveat", cursive; font-size: 1.5rem; color: #ff8fa3; }
+@media (max-width: 380px) { .cd-clock div { min-width: 62px; } }
