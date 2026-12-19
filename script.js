@@ -36,6 +36,15 @@ const SLIDESHOW = [
   { img: "photos/16.png", sub: "Even the filters can't keep up with you." },
 ];
 
+// Videos: "the most stunning & mesmerizing view of this world".
+// secs = how long each clip is. In ▶ Play they run muted under the song;
+// tapping one in its row plays it full-screen with its own sound.
+const VIDEOS = [
+  { src: "videos/1.mp4", secs: 9.1,  label: "presenting",          title: "the most stunning & mesmerizing view of this world" },
+  { src: "videos/2.mp4", secs: 10.4, label: "still can't look away", title: "the most mesmerizing view of this world" },
+  { src: "videos/3.mp4", secs: 14.2, label: "and somehow…",         title: "this view is all mine 💗" },
+];
+
 // Transitions the slideshow cycles through
 const SLIDE_EFFECTS = ["zoom", "left", "polaroid", "iris", "rotate", "right", "blur", "polaroid"];
 
@@ -430,12 +439,17 @@ const stage = $("#stage");
 const subtitle = $("#subtitle");
 let timers = [], onEnd = null;
 
-function slideEl({ img, card, award, fx, i }) {
+function slideEl({ img, video, card, award, fx, i }) {
   const s = document.createElement("div");
   s.className = "slide" + (fx ? " fx-" + fx : "");
   s.style.background = tint(i || 0);
   if (card) s.innerHTML = `<div class="slide-card"><div class="ep">${card.ep}</div><h2>${card.title}</h2></div>`;
   else s.innerHTML = `<span class="ph">💗</span>`;
+  if (video) {
+    s.querySelector(".ph")?.remove();
+    s.insertAdjacentHTML("afterbegin",
+      `<video class="slide-vid blur" src="${video}" muted playsinline preload="auto"></video><video class="slide-vid main" src="${video}" muted playsinline preload="auto"></video>`);
+  }
   if (award) {
     s.classList.add("has-award");
     s.insertAdjacentHTML("beforeend",
@@ -468,7 +482,16 @@ function runPlayer(title, slides, perSlide, end) {
   requestAnimationFrame(() => { bar.style.transition = `width ${total}ms linear`; bar.style.width = "100%"; });
 
   const showSlide = (k) => {
-    els.forEach((e, j) => e.classList.toggle("on", j === k));
+    els.forEach((e, j) => {
+      e.classList.toggle("on", j === k);
+      e.querySelectorAll("video").forEach((v) => {
+        if (j === k) {
+          v.currentTime = 0;
+          if (slides[k].sound && v.classList.contains("main")) { v.muted = false; duckSong(true); }
+          v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+        } else v.pause();
+      });
+    });
     const sub = slides[k].sub;
     subtitle.innerHTML = sub ? `<span class="sub-in">${sub}</span>` : "";
     if (slides[k].fx) floatHearts(7);
@@ -489,6 +512,8 @@ function runPlayer(title, slides, perSlide, end) {
 }
 function stopPlayer(keepOpen) {
   timers.forEach(clearTimeout); timers = [];
+  stage.querySelectorAll("video").forEach((v) => v.pause());
+  duckSong(false);
   if (!keepOpen) { player.hidden = true; stage.innerHTML = ""; subtitle.innerHTML = ""; onEnd = null; }
 }
 $("#playerBack").addEventListener("click", () => stopPlayer());
@@ -513,6 +538,8 @@ function playMovie() {
   playMusic(false); // in case the song isn't on yet
   const slides = [{ card: { ep: "DRUNIFLIX PRESENTS", title: "One Month of Us" }, i: 0, ms: 3500 }];
   AWARDS.forEach((a, k) => slides.push({ img: a.img, award: a, i: k, ms: AWARD_SECONDS * 1000 }));
+  slides.push({ card: { ep: "AND NOW", title: "The Most Stunning & Mesmerizing View of This World" }, i: 1, ms: 3500 });
+  VIDEOS.forEach((v, k) => slides.push({ video: v.src, award: { style: "mesmer", label: v.label, title: v.title }, i: k, ms: v.secs * 1000 }));
   slides.push({ card: { ep: "AND NOW", title: "A Few More of My Favourites" }, i: 2, ms: 3000 });
   SLIDESHOW.forEach((p, k) => slides.push({ img: p.img, sub: p.sub, fx: SLIDE_EFFECTS[k % SLIDE_EFFECTS.length], i: k + 3, ms: SLIDE_SECONDS * 1000 }));
   slides.push({ card: { ep: "HAPPY 1 MONTH", title: "My Sweetiepie 💗" }, i: 0, ms: 3500 });
@@ -523,6 +550,35 @@ function playAward(a, k) {
   playMusic(false);
   runPlayer(`🏆 ${a.title}`, [{ img: a.img, award: a, i: k, ms: AWARD_SECONDS * 1000 }], 0, null);
 }
+
+// fade the song out while a video plays with its own sound, and bring it back after
+let ducked = false, duckIv = null;
+function duckSong(on) {
+  if (on === ducked) return;
+  ducked = on;
+  clearInterval(duckIv);
+  if (on) {
+    if (song.paused) { ducked = false; return; }
+    duckIv = setInterval(() => { song.volume = Math.max(0, song.volume - 0.05); if (song.volume <= 0.01) { clearInterval(duckIv); song.pause(); } }, 40);
+  } else if (songReady) {
+    song.volume = 0; song.play().then(() => fadeIn(0.55, 1500)).catch(() => {});
+  }
+}
+
+function playVideo(v, k) {
+  runPlayer(`✨ ${v.title}`, [{ video: v.src, sound: true, award: { style: "mesmer", label: v.label, title: v.title }, i: k, ms: v.secs * 1000 + 300 }], 0, null);
+}
+
+// row: the most mesmerizing view (looping silent previews)
+VIDEOS.forEach((v, k) => {
+  const t = document.createElement("button");
+  t.className = "award-tile video-tile";
+  t.innerHTML = `<div class="poster"><video src="${v.src}" muted loop playsinline autoplay preload="auto"></video>
+      <span class="n-mark">D</span><span class="trophy mesmer">✨ MESMERIZING</span><span class="play-ico">▶</span>
+      <span class="aw-title">${v.title}</span></div>`;
+  t.addEventListener("click", () => playVideo(v, k));
+  $("#trackVideos").appendChild(t);
+});
 
 // row: award winners
 AWARDS.forEach((a, k) => {
